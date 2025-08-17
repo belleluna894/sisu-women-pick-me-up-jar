@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sisu Women Pick Me Up Jar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #ffccff;
+    }
+    .jar {
+      width: 250px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .jar:hover {
+      transform: scale(1.05);
+    }
+    .note {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff3cd;
+      border: 2px solid #ffcc80;
+      border-radius: 8px;
+      color: #000;
+      display: none;
+      max-width: 300px;
+      animation: pop 0.6s ease forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.6) rotate(-10deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .download-btn {
+      margin-top: 10px;
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+    }
+    .closing {
+      margin-top: 15px;
+      font-style: italic;
+      color: #ffccff;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sisu Women Pick Me Up Jar</h1>
+  <img src="IMG_1224.png" alt="Pick Me Up Jar" class="jar" onclick="pickNote()" />
+  <div class="note" id="note"></div>
+  <button class="download-btn" id="downloadBtn" onclick="downloadNote()">Download Note</button>
+  <div class="closing" id="closing"></div>
+
+  <script>
+    const notes = [
+      "🌸 You are stronger than you think.",
+      "💪 Health tip: Drink water before your morning coffee.",
+      "😂 Joke: Why don’t scientists trust atoms? Because they make up everything!",
+      "💖 You are loved, you are enough, you are beautiful.",
+      "✨ Reminder: Rest is also productive."
+    ];
+
+    const closings = [
+      "Thank you for picking me up! Have a wonderful day 🌼",
+      "Thanks for stopping by 💜 Enjoy your amazing day!",
+      "I hope I helped even a little bit 🌸 You are beautiful.",
+      "Come back tomorrow ✨ I’ll have something new for you!",
+      "Have a fun-filled, inspiring, incredible day 💖"
+    ];
+
+    function pickNote() {
+      const note = document.getElementById("note");
+      const closing = document.getElementById("closing");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      const chosenNote = notes[Math.floor(Math.random() * notes.length)];
+      const chosenClosing = closings[Math.floor(Math.random() * closings.length)];
+
+      note.textContent = chosenNote;
+      note.style.display = "block";
+      closing.textContent = chosenClosing;
+      closing.style.display = "block";
+      downloadBtn.style.display = "inline-block";
+    }
+
+    function downloadNote() {
+      const noteText = document.getElementById("note").textContent;
+      const blob = new Blob([noteText], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "pickmeup_note.txt";
+      link.click();
+    }
+  </script>
+</body>
+</html>
